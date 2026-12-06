@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saraiki Dictionary</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Saraiki Dictionary</h1>
+  </header>
+
+  <input id="search" type="search" placeholder="Search Saraiki, roman or English" aria-label="Search">
+  <details id="search-options" class="search-options">
+    <summary>Search options <span id="options-summary"></span></summary>
+    <div class="option-row" role="group" aria-label="Search in">
+      <span class="option-label" aria-hidden="true">Search in</span>
+      <span class="option-choices">
+        <label><input type="checkbox" id="opt-headword" checked> Headword</label>
+        <label><input type="checkbox" id="opt-definition" checked> Definition</label>
+      </span>
+    </div>
+    <div class="option-row" role="radiogroup" aria-label="Match">
+      <span class="option-label" aria-hidden="true">Match</span>
+      <span class="option-choices">
+        <label><input type="radio" name="match" value="contains" checked> Contains</label>
+        <label><input type="radio" name="match" value="begins"> Begins with</label>
+        <label><input type="radio" name="match" value="ends"> Ends with</label>
+        <label><input type="radio" name="match" value="exact"> Exact match</label>
+      </span>
+    </div>
+  </details>
+  <div id="letter-row" role="group" aria-label="Jump to letter"></div>
+  <div id="result-count" aria-live="polite"></div>
+
+  <main id="entry-list"></main>
+
+  <nav class="pager" aria-label="Pages">
+    <button type="button" id="prev-page">Previous</button>
+    <span>Page <input id="page-number" type="number" min="1" inputmode="numeric" aria-label="Page number"> <span id="page-count"></span></span>
+    <button type="button" id="next-page">Next</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

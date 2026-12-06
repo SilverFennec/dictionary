@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Saraiki Dictionary: styles
+
+   1. Theme        colours and fonts (light, dark, and a manual override)
+   2. Base         page, headings, focus rings
+   3. Controls     buttons and text fields
+   4. Search       search box, letter row, result count
+   5. Entries      headword cards and their related entries
+   6. Pager        previous / next / page number
+   ========================================================================== */
+
+
+/* 1. Theme
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --fg: #222222;
+  --muted: #6a6a6a;
+  --border: #dedede;
+  --accent: #1f4e8c;
+
+  --font-body: Charter, 'Iowan Old Style', Georgia, serif;
+  --font-ui: system-ui, sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', 'Geeza Pro', serif;
+}
+
+/* Dark palette. It is written twice because CSS cannot share one block between a
+   media query and an attribute selector: once for people whose device is set to
+   dark, once for <html data-theme="dark">, which forces dark whatever the device says.
+   Keep the two blocks identical. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1e1f22;
+    --fg: #e8e8e8;
+    --muted: #a0a0a0;
+    --border: #3a3b3f;
+    --accent: #9db8e8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1f22;
+  --fg: #e8e8e8;
+  --muted: #a0a0a0;
+  --border: #3a3b3f;
+  --accent: #9db8e8;
+}
+
+
+/* 2. Base
+   -------------------------------------------------------------------------- */
+
+/* Keep content clear of the notch and home bar on phones (needs viewport-fit=cover). */
+html {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* The hidden attribute must win over any display value set below. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.55 var(--font-body);
+}
+
+h1 {
+  margin: 0;
+  font: 600 18px/1.2 var(--font-ui);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mode-label {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 13px var(--font-ui);
+}
+
+:is(input, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.message {
+  color: var(--muted);
+}
+
+
+/* 3. Controls
+   -------------------------------------------------------------------------- */
+
+input,
+button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px var(--font-ui);
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+/* 4. Search
+   -------------------------------------------------------------------------- */
+
+#search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+}
+
+/* Right-to-left so the letters run in Saraiki order, alif first, from the right. */
+#letter-row {
+  direction: rtl;
+  display: flex;
+  gap: 6px;
+  padding: 12px 0 8px;
+  overflow-x: auto;
+}
+
+#letter-row button {
+  flex: none;
+  padding: 0 10px;
+  font: 22px/1 var(--font-arabic);
+}
+
+#result-count {
+  margin: 8px 0;
+  color: var(--muted);
+  font: 14px var(--font-ui);
+}
+
+
+/* Search options: a closed panel under the search box; its heading shows what is switched on. */
+.search-options {
+  margin-top: 6px;
+  font: 14px var(--font-ui);
+}
+
+.search-options summary {
+  padding: 8px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#options-summary {
+  margin-left: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.option-row {
+  display: flex;
+  align-items: flex-start;
+}
+
+.option-label {
+  flex: 0 0 68px;
+  line-height: 40px;
+  color: var(--muted);
+}
+
+.option-choices {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.option-choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.option-choices input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+
+/* 5. Entries
+   -------------------------------------------------------------------------- */
+
+.entry {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* One line: Saraiki spelling, roman spelling, part of speech, and (right-aligned) the page. */
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.saraiki {
+  font-family: var(--font-arabic);
+  font-size: 20px;
+}
+
+/* The headword's own Saraiki is larger than the Saraiki of related entries. */
+.entry > .entry-head .saraiki {
+  font-size: 30px;
+  line-height: 1.7;
+}
+
+.roman {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pos {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.page-ref {
+  margin-left: auto;
+  color: var(--muted);
+  font: 13px var(--font-ui);
+}
+
+.definition {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.related {
+  margin-top: 8px;
+}
+
+.related > summary {
+  padding: 4px 0;
+  color: var(--muted);
+  font: 14px var(--font-ui);
+  cursor: pointer;
+}
+
+.related-entry {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+
+.related-entry .definition {
+  font-size: 16px;
+}
+
+/* Shown instead of the entries when the data file cannot be fetched */
+.load-error {
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.load-error input {
+  max-width: 100%;
+}
+
+
+/* 6. Pager
+   -------------------------------------------------------------------------- */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  font: 15px var(--font-ui);
+}
+
+.pager input {
+  box-sizing: border-box;
+  width: 64px;
+  padding: 10px 6px;
+  text-align: center;
+}
