@@ -4,7 +4,7 @@
    1. Theme        colours and fonts (light, dark, and a manual override)
    2. Base         page, headings, focus rings
    3. Controls     buttons and text fields
-   4. Search       search box, letter row, result count
+   4. Search       search box, letter row, result count, abbreviations
    5. Entries      headword cards and their related entries
    6. Pager        previous / next / page number
    ========================================================================== */
@@ -211,6 +211,39 @@ button:disabled {
   height: 18px;
   margin: 0;
   accent-color: var(--accent);
+}
+
+
+/* Abbreviations: a closed panel under the search options, in two columns when there is room. */
+.abbreviations summary {
+  padding: 8px 0;
+  color: var(--muted);
+  font: 14px var(--font-ui);
+  cursor: pointer;
+}
+
+.abbreviations dl {
+  columns: 2 16rem;
+  column-gap: 24px;
+  column-rule: 1px solid var(--border);
+  margin: 4px 0 8px;
+  font-size: 15px;
+}
+
+.abbreviations dl > div {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  break-inside: avoid;
+}
+
+.abbreviations dt {
+  flex: 0 0 5em;
+  font-weight: 600;
+}
+
+.abbreviations dd {
+  margin: 0;
 }
 
 
