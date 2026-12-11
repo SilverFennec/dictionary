@@ -94241,11 +94241,19 @@
   },
   {
     "page": 331,
-    "saraiki": null,
+    "saraiki": "ہ",
     "roman": "Há",
     "pos": null,
-    "definition": "The 37th letter of the W. P. Alphabet in Roman character H. h or a. Há, adv. Yes. 2. No. The tone distinguishes the meaning.",
-    "related": true
+    "definition": "The 37th letter of the W. P. Alphabet in Roman character H. h or a.",
+    "related": false
+  },
+  {
+    "page": 331,
+    "saraiki": "ہا",
+    "roman": "Ha",
+    "pos": "adv.",
+    "definition": "Yes. 2. No. The tone distinguishes the meaning.",
+    "related": false
   },
   {
     "page": 332,
